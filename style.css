@@ -1,0 +1,217 @@
+
+:root {
+  --cat-primary: #ffb6b9;    /* soft pink */
+  --cat-secondary: #fcd5ce;  /* peach */
+  --cat-accent: #ffe066;     /* warm yellow */
+  --cat-dark: #5c4d4d;       /* whisker grey */
+  --cat-light: #fff5f7;      /* soft fur white */
+  --cat-hover: #ff99ac;      /* paw pink */
+  --cat-paw-shadow: 0 4px 12px rgba(255, 182, 185, 0.3);
+  --cat-glow: 0 0 15px rgba(255, 182, 185, 0.5);
+}
+
+body {
+  background-color: var(--cat-light);
+  background-image: radial-gradient(circle at 20% 20%, var(--cat-primary) 5%, transparent 6%),
+                    radial-gradient(circle at 80% 80%, var(--cat-primary) 5%, transparent 6%);
+  background-size: 100px 100px;
+  font-family: 'Poppins', sans-serif;
+  color: var(--cat-dark);
+  padding-top: 80px; 
+}
+
+
+
+/*  Logo */
+.logo {
+  color: var(--cat-primary);
+  font-family: 'Comic Neue', cursive;
+  font-size: 1.8rem;
+  transition: all 0.3s ease;
+}
+.logo:hover {
+  color: var(--cat-hover);
+  text-shadow: var(--cat-glow);
+}
+
+/*  Navbar */
+.auth-navbar, .navbar {
+  background: rgba(255, 230, 230, 0.85);
+  border-bottom: 2px dashed var(--cat-primary);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+
+.auth-navbar-link {
+  color: var(--cat-dark);
+  font-weight: 600;
+  position: relative;
+  transition: color 0.3s ease;
+}
+.auth-navbar-link:hover {
+  color: var(--cat-hover);
+}
+.auth-navbar-link::after {
+  content: '';
+  display: block;
+  height: 3px;
+  width: 0;
+  background-color: var(--cat-primary);
+  border-radius: 10px;
+  transition: width 0.3s ease;
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+}
+.auth-navbar-link:hover::after {
+  width: 100%;
+}
+
+/*  Buttons */
+.btn, .auth-btn, .btn-action {
+  background: linear-gradient(135deg, var(--cat-primary), var(--cat-accent));
+  color: rgb(0, 0, 0); /* white text for contrast */
+  border-radius: 50px;
+  box-shadow: var(--cat-paw-shadow);
+  transition: all 0.5s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn:hover, .auth-btn:hover, .btn-action:hover {
+  background: linear-gradient(135deg, var(--cat-hover), var(--cat-accent));
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(255, 182, 185, 0.4);
+}
+.btn::after {
+  content: '🐾';
+  position: absolute;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.4s ease;
+  font-size: 1.2rem;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+}
+.btn:hover::after {
+  opacity: 0.25;
+  transform: translate(-50%, -50%) scale(2.5);
+}
+
+/* Cards */
+.card, .stat-card {
+  border-radius: 20px;
+  background: #fffafc;
+  border: 2px solid var(--cat-secondary);
+  box-shadow: var(--cat-paw-shadow);
+  transition: transform 0.5s ease, box-shadow 0.3s ease;
+}
+.card:hover, .stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(255, 182, 185, 0.35);
+}
+.card-header {
+  background: var(--cat-secondary);
+  color: var(--cat-dark);
+  font-family: 'Comic Neue', cursive;
+}
+
+/*  Table */
+.table thead th {
+  background: var(--cat-secondary);
+  color: var(--cat-dark);
+}
+.table tbody tr:hover {
+  background: var(--cat-light);
+  transform: scale(1.01);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+/*  Badges */
+.badge, .category-badge {
+  background: var(--cat-primary);
+  color: white;
+  border-radius: 50px;
+  box-shadow: var(--cat-paw-shadow);
+  font-weight: 600;
+  padding: 0.35em 0.75em;
+}
+
+/*  Footer */
+.auth-footer {
+  background: rgba(255, 230, 230, 0.95);
+  color: var(--cat-dark);
+  border-top: 2px dashed var(--cat-primary);
+  padding: 1.5rem 0;
+}
+
+/*   fun elements */
+h1, h2, h3 {
+  color: var(--cat-dark);
+  font-family: 'Comic Neue', cursive;
+}
+h1:hover, h2:hover, h3:hover {
+  color: var(--cat-hover);
+  text-shadow: var(--cat-glow);
+}
+
+.auth-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* full height */
+}
+
+.auth-navbar {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 5000;
+}
+
+.auth-content-wrapper {
+    flex: 1; /* take remaining height */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* vertical center */
+    align-items: center;     /* horizontal center */
+    padding: 20px 20px 80px 20px; /* extra bottom padding for footer */
+    margin-top: 60px; /* adjust if navbar is fixed */
+    max-width: 400px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.auth-footer {
+    text-align: center;
+    padding: 15px 0;
+    background-color: #f8f9fa;
+}
+/* Welcome section */
+.auth-welcome-title {
+    font-size: 2.5rem; /* bigger main heading */
+    font-weight: 700;
+}
+
+.auth-welcome-text {
+    font-size: 1.25rem; /* bigger subtext */
+    margin-bottom: 30px;
+}
+
+/* Form inputs */
+.auth-form-control {
+    font-size: 1.1rem; 
+    padding: 12px 15px; /* bigger input box */
+}
+
+/* Buttons */
+.auth-btn {
+    font-size: 1.2rem; 
+    padding: 12px 0;
+}
+
+/* Footer */
+.auth-footer {
+    font-size: 1rem; 
+}
