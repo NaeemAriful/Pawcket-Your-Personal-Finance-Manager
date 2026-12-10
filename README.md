@@ -3,7 +3,8 @@
 A paw-themed personal finance tracker for income, expenses, budgets and savings goals.
 Built with **PHP and MySQL** for the **CSE370 Database Systems** course.
 
-> **Try it:** log in with **`demo` / `demo1234`** on the live demo (link in the repository's About section once deployed).
+> **Live demo:** https://pawcket-8gas.onrender.com
+> Log in with **`demo` / `demo1234`**. The first visit can take ~50 seconds while the free server wakes up.
 > The demo database is reset whenever the free server restarts, so feel free to experiment.
 
 ---
