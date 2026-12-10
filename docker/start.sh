@@ -30,7 +30,7 @@ if ! mariadb -e "USE ${DB_NAME}; SELECT 1 FROM users LIMIT 1;" >/dev/null 2>&1; 
               GRANT ALL PRIVILEGES ON ${DB_NAME}.* TO '${DB_USER}'@'localhost';
               GRANT ALL PRIVILEGES ON ${DB_NAME}.* TO '${DB_USER}'@'127.0.0.1';
               FLUSH PRIVILEGES;"
-  php /var/www/html/docker/seed.php
+  (cd /var/www/html && php docker/seed.php)
 fi
 
 exec apache2-foreground
