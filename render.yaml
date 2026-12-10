@@ -1,0 +1,11 @@
+# One-click deploy on Render: Dashboard → New → Blueprint → pick this repository.
+services:
+  - type: web
+    name: pawcket
+    runtime: docker
+    plan: free
+    branch: main
+    healthCheckPath: /index.php
+    envVars:
+      - key: DB_PASSWORD
+        generateValue: true

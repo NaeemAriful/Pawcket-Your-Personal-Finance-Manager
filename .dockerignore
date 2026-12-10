@@ -1,0 +1,5 @@
+.git
+.github
+*.md
+render.yaml
+uploads/profile_pictures/*
